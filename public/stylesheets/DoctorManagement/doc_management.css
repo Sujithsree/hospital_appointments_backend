@@ -1,0 +1,155 @@
+/* Base Styling */
+body {
+  background: linear-gradient(to right, #e3f2fd, #ffffff);
+  font-family: "Segoe UI", sans-serif;
+  padding: 30px;
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+
+.navbar {
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.nav-link {
+  color: white !important;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.nav-link::after {
+  content: "";
+  height: 2px;
+  background-color: white;
+  width: 0%;
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+
+
+/* Add Doctor Button */
+.btn-add {
+  background: linear-gradient(45deg, #42a5f5, #1e88e5);
+  color: white;
+  font-weight: 500;
+  transition: all 0.4s ease;
+}
+
+.btn-add:hover {
+  background: linear-gradient(45deg, #1e88e5, #1565c0);
+  transform: scale(1.05);
+}
+
+/* Table */
+.table th {
+  background-color: #2196f3;
+  color: white;
+  text-align: center;
+}
+
+.table td {
+  vertical-align: middle;
+  transition: background-color 0.3s ease;
+}
+
+.table tbody tr:hover {
+  background-color: #f1f9ff;
+  animation: rowHoverFade 0.3s ease-in-out;
+}
+
+/* Buttons inside table */
+.btn-action {
+  margin: 0 3px;
+  transition: transform 0.2s ease;
+}
+
+.btn-action:hover {
+  transform: scale(1.1);
+}
+
+/* Pagination */
+.pagination {
+  justify-content: center;
+  margin-top: 20px;
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+.page-item .page-link {
+  border-radius: 10px;
+  margin: 0 5px;
+  transition: all 0.3s ease;
+}
+
+.page-item .page-link:hover {
+  background-color: #0d6efd;
+  color: #fff;
+  transform: scale(1.05);
+}
+
+.page-item.active .page-link {
+  background-color: #0d6efd;
+  border-color: #0d6efd;
+  color: white;
+  font-weight: 500;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Card Animation */
+.card {
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  animation: slideUp 0.8s ease;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 576px) {
+  .table td, .table th {
+    font-size: 14px;
+    padding: 8px;
+  }
+
+  .btn-action {
+    margin: 2px 0;
+  }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes rowHoverFade {
+  from {
+    background-color: #ffffff;
+  }
+  to {
+    background-color: #f1f9ff;
+  }
+}

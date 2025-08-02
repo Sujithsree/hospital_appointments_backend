@@ -1,0 +1,98 @@
+body {
+  background: linear-gradient(135deg, #f8bbd0);
+  font-family: "Segoe UI", sans-serif;
+  animation: fadeInBody 1s ease-in;
+}
+
+.doctor-card {
+  max-width: 850px;
+  margin: auto;
+  background: linear-gradient(145deg, #ffffff, #f1f8e9);
+  border-radius: 20px;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  animation: slideInCard 1s ease-out;
+  transition: transform 0.3s ease;
+}
+
+.doctor-card:hover {
+  transform: scale(1.02);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.2);
+}
+
+.doctor-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  max-height: 300px;
+  filter: brightness(95%);
+  transition: filter 0.4s ease;
+}
+
+.doctor-image:hover {
+  filter: brightness(105%);
+}
+
+.doctor-details {
+  padding: 35px;
+  background: #fffde7;
+}
+
+.doctor-details h2 {
+  font-weight: 700;
+  color: #4e342e;
+}
+
+.text-muted {
+  color: #6d4c41 !important;
+}
+
+.detail-item {
+  margin-bottom: 15px;
+  font-size: 1.1rem;
+  color: #3e2723;
+}
+
+.btn-primary {
+  background: linear-gradient(45deg, #00bcd4, #8e24aa);
+  border: none;
+  padding: 10px 20px;
+  font-weight: 600;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(45deg, #8e24aa, #00bcd4);
+}
+
+@keyframes slideInCard {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInBody {
+  from {
+    opacity: 0;
+    background: #fff;
+  }
+  to {
+    opacity: 1;
+    background: linear-gradient(135deg, #e0f7fa, #f8bbd0);
+  }
+}
+
+@media (max-width: 576px) {
+  .doctor-image {
+    max-height: 200px;
+  }
+
+  .doctor-details {
+    padding: 20px;
+  }
+}

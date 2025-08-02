@@ -1,0 +1,81 @@
+body {
+  background: linear-gradient(135deg, #11c5da);
+  font-family: "Segoe UI", sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.update-card {
+  background-color: #fff;
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+  max-width: 600px;
+  width: 100%;
+  animation: slideIn 0.8s ease-out;
+}
+
+.form-label {
+  font-weight: 600;
+}
+
+.form-control:focus,
+.form-select:focus {
+  box-shadow: 0 0 0 0.2rem rgba(0, 200, 83, 0.3);
+  border-color: #28a745;
+  transition: 0.3s ease;
+}
+
+.btn-update {
+  background: linear-gradient(to right, #28a745, #70db70);
+  border: none;
+  color: white;
+  padding: 10px 25px;
+  border-radius: 10px;
+  transition: 0.3s ease;
+}
+
+.btn-update:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(40, 167, 69, 0.4);
+}
+
+.btn-cancel {
+  background: linear-gradient(to right, #dc3545, #ff7c7c);
+  border: none;
+  color: white;
+  padding: 10px 25px;
+  border-radius: 10px;
+  transition: 0.3s ease;
+}
+
+.btn-cancel:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(220, 53, 69, 0.4);
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 576px) {
+  .update-card {
+    padding: 20px;
+  }
+
+  .btn-update,
+  .btn-cancel {
+    width: 100%;
+    margin-bottom: 10px;
+  }
+}

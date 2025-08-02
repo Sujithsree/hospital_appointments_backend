@@ -1,0 +1,150 @@
+body {
+  background: linear-gradient(to right, #e0f7fa, #ffffff);
+  font-family: "Segoe UI", sans-serif;
+  padding: 30px;
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+
+.navbar {
+  background: linear-gradient(135deg, #4facfe, #00f2fe);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.nav-link {
+  color: white !important;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.nav-link::after {
+  content: "";
+  height: 2px;
+  background-color: white;
+  width: 0%;
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+
+
+
+.card {
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  animation: slideUp 0.7s ease;
+}
+
+.form-control:focus {
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+.table th {
+  background-color: #0288d1;
+  color: white;
+  text-align: center;
+}
+
+.table td {
+  vertical-align: middle;
+  transition: background-color 0.3s ease;
+}
+
+.table tbody tr:hover {
+  background-color: #f0fbff;
+  animation: rowFade 0.3s ease-in-out;
+}
+
+.btn-action {
+  margin: 0 5px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  white-space: nowrap;
+}
+
+.btn-action:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.pagination {
+  justify-content: center;
+  margin-top: 20px;
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+.page-item .page-link {
+  border-radius: 10px;
+  margin: 0 5px;
+  transition: all 0.3s ease;
+}
+
+.page-item .page-link:hover {
+  background-color: #0d6efd;
+  color: #fff;
+  transform: scale(1.05);
+}
+
+.page-item.active .page-link {
+  background-color: #0d6efd;
+  border-color: #0d6efd;
+  color: white;
+  font-weight: 500;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes rowFade {
+  from {
+    background-color: #ffffff;
+  }
+  to {
+    background-color: #f0fbff;
+  }
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  .btn-action {
+    display: block;
+    width: 100%;
+    margin: 5px 0;
+  }
+
+  .table th,
+  .table td {
+    font-size: 14px;
+    text-align: center;
+  }
+
+  .form-control {
+    width: 100% !important;
+  }
+}

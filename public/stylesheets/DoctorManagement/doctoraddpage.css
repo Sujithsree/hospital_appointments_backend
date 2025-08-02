@@ -1,0 +1,66 @@
+body {
+  background: linear-gradient(135deg, #c2e9fb);
+  font-family: "Segoe UI", sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+}
+
+.card {
+  background-color: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  padding: 30px;
+  max-width: 600px;
+  width: 100%;
+  animation: fadeInUp 0.8s ease-in-out;
+}
+
+.form-label {
+  font-weight: 600;
+}
+
+.form-control:focus,
+.form-select:focus {
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.3);
+  border-color: #0d6efd;
+  transition: 0.3s ease;
+}
+
+.btn-primary, .btn-secondary {
+  transition: all 0.3s ease-in-out;
+  font-weight: 600;
+  border-radius: 8px;
+}
+
+.btn-primary:hover {
+  background-color: #0069d9;
+  transform: scale(1.05);
+}
+
+.btn-secondary:hover {
+  background-color: #6c757d;
+  transform: scale(1.05);
+}
+
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+
+@media (max-width: 576px) {
+  .card {
+    padding: 20px;
+  }
+}
