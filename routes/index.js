@@ -3,6 +3,11 @@ const router = express.Router();
 const User = require("../models/usersModel");
 const bcrypt = require("bcrypt");
 
+router.get("/login",(req,res)=>{
+  res.render('./AdminLogin/adminlogin');
+})
+
+
 router.post("/login", async (req, res) => {
   const { email, password } = req.body;
 
@@ -23,7 +28,7 @@ router.post("/login", async (req, res) => {
       return res.render("./AdminLogin/adminlogin", {meassage: "Incorrect password."});
     }
 
-    res.redirect("/appointmentmanagement");
+    res.redirect("/admin/appointmentmanagement");
 
   } catch (err) {
     console.error(err);
