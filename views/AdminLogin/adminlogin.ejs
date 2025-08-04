@@ -20,19 +20,22 @@
 
     <div class="login-card">
     <h2 class="login-title">Admin Login</h2>
-    <form>
+    <form method="post" action="/admin/login">
       <div class="mb-3">
         <label for="adminEmail" class="form-label">Email address</label>
-        <input type="email" class="form-control" id="adminEmail" placeholder="Enter email" required>
+        <input type="email" class="form-control" id="email" name="email" placeholder="Enter email" required>
       </div>
       <div class="mb-4">
         <label for="adminPassword" class="form-label">Password</label>
-        <input type="password" class="form-control" id="adminPassword" placeholder="Enter password" required>
+        <input type="password" class="form-control" id="password" name="password" placeholder="Enter password" required>
       </div>
       <div class="d-grid">
         <button type="submit" class="btn  btn-primary btn-login">Login</button>
       </div>
     </form>
+    <br>
+
+    <h6 style="color: red; text-align: center;"> <%= meassage %> </h6>
 </div>
 </body>
 </html>

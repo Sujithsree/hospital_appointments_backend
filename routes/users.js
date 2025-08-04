@@ -182,10 +182,17 @@ router.get('/search', tokenVerify, async (req, res) => {
 // For category
 router.get('/category', tokenVerify, async (req, res) => {
   const department = req.query.department;
+
   try {
-    const data = await DoctorsList.find({
-      department: { $regex: department, $options: "i" },
-    });
+    let data;
+    if (!department || department === "null") {
+
+      data = await DoctorsList.find({});
+    } else {
+      data = await DoctorsList.find({
+        department: { $regex: department, $options: "i" },
+      });
+    }
 
     const results = data.map((doc) => ({
       doc_id: doc._id,
@@ -202,6 +209,7 @@ router.get('/category', tokenVerify, async (req, res) => {
     res.status(500).json({ message: "Internal Server Error" });
   }
 });
+
 
 
 
@@ -410,7 +418,11 @@ router.get("/userprofileapi", tokenVerify, async (req, res) => {
     const userView = {
       name: userDetails.name,
       email: userDetails.email,
-      profilePic: userDetails.image 
+      profilePic: userDetails.profilePic,
+      dob : userDetails.dob,
+      gender : userDetails.gender,
+      address : userDetails.address,
+      phone : userDetails.phone, 
     };
 
     return res
@@ -435,7 +447,7 @@ router.post("/userprofileapi",tokenVerify,upload.single("profilePic"),
 
       const user = await User.findById(userId)
 
-      const { dob, gender, address, phone } = req.body;
+      const { name, email, dob, gender, address, phone } = req.body;
       const image = req.file ? req.file.filename : null;
 
       if (!userId) {
@@ -453,6 +465,8 @@ router.post("/userprofileapi",tokenVerify,upload.single("profilePic"),
       }
 
       await User.findByIdAndUpdate(userId, {
+        name,
+        email,
         image,
         dob,
         gender,
@@ -502,7 +516,7 @@ router.post("/newpasswordapi", tokenVerify, async function (req, res) {
     if (!isValid) {
       return res
         .status(400)
-        .json({ message: "Oldpassword and Newpassword has not matched..." });
+        .json({ message: "Newpassword and ConfirmPassword has not matched..." });
     }
 
     const hashedPassword = await bcrypt.hash(newpassword, 10);
